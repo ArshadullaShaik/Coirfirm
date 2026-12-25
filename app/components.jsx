@@ -9,6 +9,8 @@ import {
   useState,
 } from "react";
 
+import { products, panels, rate } from "./products";
+
 const Enquiry = createContext(null);
 
 const SCENES = {
@@ -206,7 +208,10 @@ export function Enquiries({ children }) {
           level = 1;
         } else if (opts.hero) {
           const leave = (rect.bottom - vh * 0.14) / (vh * 0.62);
-          level = opts.heroReady ? 0.15 + 0.85 * smoothstep(leave) : 0.2;
+          const enter = smoothstep(window.scrollY / (vh * 0.16));
+          level = opts.heroReady
+            ? 0.15 + (0.61 + 0.24 * enter) * smoothstep(leave)
+            : 0.2;
         } else {
           const span = Math.min(Math.max(rect.height * 0.72, 140), vh * 0.46);
           const enter = (vh * 0.96 - rect.top) / span;
@@ -216,9 +221,11 @@ export function Enquiries({ children }) {
               : 1;
           level = smoothstep(Math.min(enter, exit));
         }
-        el.style.setProperty("--light", level.toFixed(3));
+        const value = level.toFixed(3);
+        if (el.style.getPropertyValue("--light") !== value)
+          el.style.setProperty("--light", value);
         const lit = level >= 0.45;
-        el.dataset.lit = lit ? "on" : "off";
+        if (opts.lastLit !== lit) el.dataset.lit = lit ? "on" : "off";
         if (opts.onLit && opts.lastLit !== lit) {
           opts.lastLit = lit;
           opts.onLit(lit);
@@ -246,7 +253,9 @@ export function Enquiries({ children }) {
   }, [lightMode, modeSeq]);
 
   function cycleLights() {
-    setLightMode((m) => (m === "scroll" ? "off" : m === "off" ? "on" : "scroll"));
+    setLightMode((m) =>
+      m === "scroll" ? "off" : m === "off" ? "on" : "scroll"
+    );
     setModeSeq((s) => s + 1);
   }
 
@@ -279,8 +288,12 @@ export function FixtureOverlays({ scene }) {
       const kind = item[0];
       if (kind === "spot") {
         const [, x, y, rx, ry, start] = item;
-        const cone = `${x - rx * 0.12},${y} ${x + rx * 0.12},${y} ${x + rx},${y + ry} ${x - rx},${y + ry}`;
-        const outer = `${x - rx * 0.2},${y} ${x + rx * 0.2},${y} ${x + rx * 1.4},${y + ry} ${x - rx * 1.4},${y + ry}`;
+        const cone = `${x - rx * 0.12},${y} ${x + rx * 0.12},${y} ${x + rx},${
+          y + ry
+        } ${x - rx},${y + ry}`;
+        const outer = `${x - rx * 0.2},${y} ${x + rx * 0.2},${y} ${
+          x + rx * 1.4
+        },${y + ry} ${x - rx * 1.4},${y + ry}`;
         return (
           <g key={idx} className="lit-fix" style={{ "--start": start }}>
             <ellipse
@@ -347,7 +360,11 @@ export function FixtureOverlays({ scene }) {
               stopColor={isGlow ? "#ffd286" : "#101114"}
               stopOpacity={isGlow ? 0.3 : 0.42}
             />
-            <stop offset="100%" stopColor={isGlow ? "#ffd286" : "#101114"} stopOpacity="0" />
+            <stop
+              offset="100%"
+              stopColor={isGlow ? "#ffd286" : "#101114"}
+              stopOpacity="0"
+            />
           </radialGradient>
           <linearGradient id={`${p}-cone1`} x1="0" y1="0" x2="0" y2="1">
             <stop
@@ -360,7 +377,11 @@ export function FixtureOverlays({ scene }) {
               stopColor={isGlow ? "#ffb866" : "#121318"}
               stopOpacity={isGlow ? 0.14 : 0.24}
             />
-            <stop offset="100%" stopColor={isGlow ? "#ffb866" : "#121318"} stopOpacity="0" />
+            <stop
+              offset="100%"
+              stopColor={isGlow ? "#ffb866" : "#121318"}
+              stopOpacity="0"
+            />
           </linearGradient>
           <linearGradient id={`${p}-cone2`} x1="0" y1="0" x2="0" y2="1">
             <stop
@@ -368,7 +389,11 @@ export function FixtureOverlays({ scene }) {
               stopColor={isGlow ? "#ffd08a" : "#121318"}
               stopOpacity={isGlow ? 0.12 : 0.28}
             />
-            <stop offset="100%" stopColor={isGlow ? "#ffb866" : "#121318"} stopOpacity="0" />
+            <stop
+              offset="100%"
+              stopColor={isGlow ? "#ffb866" : "#121318"}
+              stopOpacity="0"
+            />
           </linearGradient>
           <radialGradient id={`${p}-core`}>
             <stop
@@ -381,7 +406,11 @@ export function FixtureOverlays({ scene }) {
               stopColor={isGlow ? "#ffc266" : "#121010"}
               stopOpacity={isGlow ? 0.35 : 0.48}
             />
-            <stop offset="100%" stopColor={isGlow ? "#ffc266" : "#121010"} stopOpacity="0" />
+            <stop
+              offset="100%"
+              stopColor={isGlow ? "#ffc266" : "#121010"}
+              stopOpacity="0"
+            />
           </radialGradient>
           <radialGradient id={`${p}-halo`}>
             <stop
@@ -389,7 +418,11 @@ export function FixtureOverlays({ scene }) {
               stopColor={isGlow ? "#ffc266" : "#121216"}
               stopOpacity={isGlow ? 0.28 : 0.44}
             />
-            <stop offset="100%" stopColor={isGlow ? "#ffa448" : "#121216"} stopOpacity="0" />
+            <stop
+              offset="100%"
+              stopColor={isGlow ? "#ffa448" : "#121216"}
+              stopOpacity="0"
+            />
           </radialGradient>
           <radialGradient id={`${p}-beam`}>
             <stop
@@ -402,7 +435,11 @@ export function FixtureOverlays({ scene }) {
               stopColor={isGlow ? "#ffc67e" : "#101216"}
               stopOpacity={isGlow ? 0.12 : 0.18}
             />
-            <stop offset="100%" stopColor={isGlow ? "#ffc67e" : "#101216"} stopOpacity="0" />
+            <stop
+              offset="100%"
+              stopColor={isGlow ? "#ffc67e" : "#101216"}
+              stopOpacity="0"
+            />
           </radialGradient>
         </defs>
         {cfg.arc && (
@@ -410,7 +447,9 @@ export function FixtureOverlays({ scene }) {
             className="svg-arc"
             d={cfg.arc}
             fill="none"
-            stroke={isGlow ? "rgba(255, 206, 132, 0.34)" : "rgba(22, 18, 16, 0.56)"}
+            stroke={
+              isGlow ? "rgba(255, 206, 132, 0.34)" : "rgba(22, 18, 16, 0.56)"
+            }
             strokeWidth={lineWidth * 3.4}
             strokeLinecap="butt"
           />
@@ -419,13 +458,21 @@ export function FixtureOverlays({ scene }) {
         {lines.length > 0 && (
           <g clipPath={clipId ? `url(#${clipId})` : undefined}>
             {lines.map(([, x1, y1, x2, y2, start], idx) => (
-              <g key={idx} className="lit-fix svg-strip" style={{ "--start": start }}>
+              <g
+                key={idx}
+                className="lit-fix svg-strip"
+                style={{ "--start": start }}
+              >
                 <line
                   x1={x1}
                   y1={y1}
                   x2={x2}
                   y2={y2}
-                  stroke={isGlow ? "rgba(255, 204, 128, 0.2)" : "rgba(26, 20, 16, 0.36)"}
+                  stroke={
+                    isGlow
+                      ? "rgba(255, 204, 128, 0.2)"
+                      : "rgba(26, 20, 16, 0.36)"
+                  }
                   strokeWidth={lineWidth * 2.4}
                   strokeLinecap="butt"
                 />
@@ -434,7 +481,11 @@ export function FixtureOverlays({ scene }) {
                   y1={y1}
                   x2={x2}
                   y2={y2}
-                  stroke={isGlow ? "rgba(255, 240, 204, 0.34)" : "rgba(28, 22, 18, 0.74)"}
+                  stroke={
+                    isGlow
+                      ? "rgba(255, 240, 204, 0.34)"
+                      : "rgba(28, 22, 18, 0.74)"
+                  }
                   strokeWidth={lineWidth * 0.85}
                   strokeLinecap="butt"
                 />
@@ -689,8 +740,7 @@ export function Hero() {
         );
     };
     const onVis = () => (document.hidden ? clearTimeout(id) : startTimer());
-    const onMotion = () =>
-      motion.matches ? clearTimeout(id) : startTimer();
+    const onMotion = () => (motion.matches ? clearTimeout(id) : startTimer());
     startTimer();
     document.addEventListener("visibilitychange", onVis);
     motion.addEventListener("change", onMotion);
@@ -739,12 +789,14 @@ export function Hero() {
           <img
             className={slide === 1 ? "active" : ""}
             aria-hidden={slide !== 1}
+            fetchPriority="low"
             src="/assets/hero0.webp?v=2"
             alt="Charcoal relief wall in a lounge"
           />
           <img
             className={slide === 2 ? "active" : ""}
             aria-hidden={slide !== 2}
+            fetchPriority="low"
             src="/assets/bedroom-satin.webp"
             alt="Ribbed coir bedroom wall framing arched windows above a patterned headboard"
           />
@@ -752,7 +804,7 @@ export function Hero() {
         <FixtureOverlays scene={heroScenes[slide]} />
       </div>
       <div className="intro">
-        <div className="label">Natural coir fibre panels</div>
+        <div className="label">Natural coir fibre wall panels</div>
         <h1>
           Walls with
           <br />
@@ -798,10 +850,30 @@ export function Hero() {
             <div></div>03
           </div>
           <button
+            className="circle prev"
+            aria-label="Previous room"
+            onClick={() => move(-1)}
+          >
+            <svg>
+              <use href="#arrow" />
+            </svg>
+          </button>
+          <button
+            className="circle next"
+            aria-label="Next room"
+            onClick={() => move(1)}
+          >
+            <svg>
+              <use href="#arrow" />
+            </svg>
+          </button>
+          <button
             type="button"
             className={`circle lamp-circle ${heroLit ? "lit-on" : ""}`}
             aria-pressed={heroLit}
-            aria-label={heroLit ? "Turn hero lights off" : "Turn hero lights on"}
+            aria-label={
+              heroLit ? "Turn hero lights off" : "Turn hero lights on"
+            }
             title={heroLit ? "Turn hero lights off" : "Turn hero lights on"}
             onClick={() => {
               const cur =
@@ -819,16 +891,6 @@ export function Hero() {
   );
 }
 
-const products = [
-  ["Brick Relief", "Geometric"],
-  ["Cross-line Composition", "Geometric"],
-  ["TV Feature Wall", "Geometric"],
-  ["Hexagon Relief", "Geometric", "Dark"],
-  ["Structured Relief", "Geometric", "Dark"],
-  ["Vertical Ribs", "Linear"],
-  ["Diagonal Grooves", "Linear"],
-  ["Wood-Inspired Profile", "Wood-inspired"],
-];
 const filters = ["All designs", "Geometric", "Linear", "Dark", "Wood-inspired"];
 
 function Choices({ id, items, selected, onSelect }) {
@@ -868,7 +930,7 @@ export function Collection() {
     <section id="collection" className="pad">
       <div className="label">Eight architectural profiles</div>
       <h2>
-        The <i>collection</i>
+        Wall panel <i>collection</i>
       </h2>
 
       <Choices
@@ -881,16 +943,42 @@ export function Collection() {
         {products.map(
           ([name, ...categories], i) =>
             (filter === filters[0] || categories.includes(filter)) && (
-              <button className="card" key={name} onClick={() => show(i)}>
+              <a
+                href={panels[i].path}
+                className="card"
+                aria-label={name}
+                aria-haspopup="dialog"
+                key={name}
+                onClick={(event) => {
+                  if (
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey ||
+                    !modal.current?.showModal
+                  )
+                    return;
+                  event.preventDefault();
+                  show(i);
+                }}
+              >
                 <LitScene className="photo" scene={`room${i}`}>
-                  <PanelPhoto index={i} texture={false} />
-                  <PanelPhoto index={i} texture={true} />
+                  <PanelPhoto
+                    index={i}
+                    texture={false}
+                    alt={name + " coir wall panels in a room"}
+                  />
+                  <PanelPhoto
+                    index={i}
+                    texture={true}
+                    alt={name + " coir fibre texture"}
+                  />
                 </LitScene>
                 <svg className="up">
                   <use href="#arrow" />
                 </svg>
                 {name}
-              </button>
+              </a>
             )
         )}
       </div>
@@ -923,7 +1011,7 @@ export function Collection() {
         <div>
           <div className="label">Coir fibre panel</div>
           <h3 id="name">{panel}</h3>
-          <p>₹300 / sq. ft. · 2 × 2 ft &amp; 8 × 4 ft</p>
+          <p>₹{rate} / sq. ft. · 2 × 2 ft &amp; 8 × 4 ft</p>
           <button id="swap" onClick={() => setTexture(!texture)}>
             {texture ? "View in room" : "View texture"}
           </button>
@@ -936,6 +1024,9 @@ export function Collection() {
             }}
           >
             Request sample ↗
+          </a>
+          <a className="spec-link" href={panels[selected].path}>
+            Full specifications →
           </a>
         </div>
       </dialog>
@@ -1015,7 +1106,11 @@ export function Finishes() {
           </svg>
         </a>
       </div>
-      <LitScene className="preview" scene="room5" toggleLabel="Vertical Ribs finishes">
+      <LitScene
+        className="preview"
+        scene="room5"
+        toggleLabel="Vertical Ribs finishes"
+      >
         <svg
           className="preview-svg"
           role="img"
@@ -1063,11 +1158,11 @@ export function Trade() {
   const [width, setWidth] = useState("12");
   const [height, setHeight] = useState("10");
   const area = width * height;
-  const valid = width >= 0.01 && height >= 0.01 && Number.isFinite(area * 300);
+  const valid = width >= 0.01 && height >= 0.01 && Number.isFinite(area * rate);
   const estimate = valid
     ? Number(area.toFixed(4)) +
       " sq. ft. · ₹" +
-      (area * 300).toLocaleString("en-IN", { maximumFractionDigits: 2 })
+      (area * rate).toLocaleString("en-IN", { maximumFractionDigits: 2 })
     : "Enter two positive dimensions";
   return (
     <section id="trade" className="pad">
@@ -1116,7 +1211,9 @@ export function Trade() {
           </label>
         </div>
         <output aria-live="polite">{estimate}</output>
-        <small>₹300 per sq. ft. before waste, installation and delivery.</small>
+        <small>
+          ₹{rate} per sq. ft. before waste, installation and delivery.
+        </small>
         <a
           className="pill dark"
           href="#contact"

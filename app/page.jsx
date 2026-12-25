@@ -1,3 +1,4 @@
+import StructuredData from "./structured-data";
 import {
   Header,
   Hero,
@@ -13,6 +14,7 @@ import {
 export default function Page() {
   return (
     <Enquiries>
+      <StructuredData />
       <svg
         width="0"
         height="0"
