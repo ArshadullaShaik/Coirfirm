@@ -96,13 +96,18 @@ header.open {
   border-color: #2222;
 }
 .logo {
-  font: bold 25px Arial;
-  letter-spacing: 0.045em;
+  font: 700 24px Sans, Arial, sans-serif;
+  letter-spacing: -0.01em;
   gap: 10px;
 }
 .logo svg {
-  width: 40px;
+  width: 44px;
   height: 44px;
+  filter: drop-shadow(0 0 1px rgba(248, 246, 239, 0.45));
+}
+header.solid .logo svg,
+header.open .logo svg {
+  filter: none;
 }
 nav {
   gap: 3vw;

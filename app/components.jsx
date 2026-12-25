@@ -590,7 +590,7 @@ export function Header() {
         <svg>
           <use href="#mark" />
         </svg>
-        COIRFIRM
+        CoirFirm
       </a>
       <nav id="links">
         <a href="#collection">Collection</a>
@@ -732,7 +732,7 @@ export function Hero() {
           <img
             className={slide === 0 ? "active" : ""}
             aria-hidden={slide !== 0}
-            src="/assets/relief-satin.webp?v=2"
+            src="/assets/relief-satin.webp?v=3"
             fetchPriority="high"
             alt="Sunlit living room with a sculpted coir fibre wall"
           />
@@ -1165,7 +1165,7 @@ export function Contact() {
       </a>
       <a href="tel:+914842398100">+91 484 239 8100</a>
       <div className="end">
-        <span>© 2026 COIRFIRM</span>
+        <span>© 2026 CoirFirm</span>
         <a href="#home">Back to top ↑</a>
       </div>
     </footer>
