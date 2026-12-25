@@ -7,6 +7,7 @@ import {
   Trade,
   Contact,
   Enquiries,
+  LitScene,
 } from "./components";
 
 export default function Page() {
@@ -48,11 +49,17 @@ export default function Page() {
         <Hero />
         <Collection />
         <section className="split" id="material">
-          <img
-            src="/assets/panel6.webp"
-            loading="lazy"
-            alt="Natural fibres within a grooved coir panel"
-          />
+          <LitScene
+            className="material-photo"
+            scene="panel6"
+            toggleLabel="Coir fibre surface"
+          >
+            <img
+              src="/assets/panel6.webp"
+              loading="lazy"
+              alt="Natural fibres within a grooved coir panel"
+            />
+          </LitScene>
           <div>
             <div className="label">Our material</div>
             <h2>
