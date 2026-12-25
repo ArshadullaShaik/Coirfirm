@@ -1145,7 +1145,7 @@ export function Contact() {
     ? "?" +
       new URLSearchParams({
         subject,
-        body: `Hello Coirfirm,\n\nI would like to request a ${subject.toLowerCase()} for ${detail}. Please share availability and pricing.\n`,
+        body: `Hello CoirFirm,\n\nI would like to request a ${subject.toLowerCase()} for ${detail}. Please share availability and pricing.\n`,
       })
         .toString()
         .replaceAll("+", "%20")
@@ -1160,10 +1160,11 @@ export function Contact() {
         {request &&
           `${subject} · ${detail}. Select the email address below to open your draft.`}
       </p>
-      <a id="mail" href={"mailto:studio@coirfirm.com" + query}>
-        studio@coirfirm.com ↗
+      <a id="mail" href={"mailto:sales@coirfirm.com" + query}>
+        sales@coirfirm.com ↗
       </a>
-      <a href="tel:+914842398100">+91 484 239 8100</a>
+      <a href="tel:+917989053744">+91 79890 53744</a>
+      <a href="tel:+919390662902">+91 93906 62902</a>
       <div className="end">
         <span>© 2026 CoirFirm</span>
         <a href="#home">Back to top ↑</a>
