@@ -732,7 +732,7 @@ export function Hero() {
           <img
             className={slide === 0 ? "active" : ""}
             aria-hidden={slide !== 0}
-            src="/assets/relief-satin.webp?v=3"
+            src="/assets/relief-satin.webp?v=5"
             fetchPriority="high"
             alt="Sunlit living room with a sculpted coir fibre wall"
           />
